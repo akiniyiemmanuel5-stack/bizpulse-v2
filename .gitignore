@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Flask
+instance/
+
+# BizPulse data (personal business data stays local)
+data/
+
+# Environment
+.env

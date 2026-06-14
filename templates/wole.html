@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizPulse 2.0 — Wole (Enter)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='aso.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+
+        <!-- Left Panel -->
+        <div class="login-left">
+            <div class="login-brand">
+                <span class="brand-icon-large">💼</span>
+                <h1>BizPulse <span class="brand-version">2.0</span></h1>
+                <p class="brand-tagline">The Universal Nigerian Business Manager</p>
+            </div>
+            <div class="login-features">
+                <div class="feature-item">✅ Built for every business type</div>
+                <div class="feature-item">✅ Finance, Inventory, People & Tasks</div>
+                <div class="feature-item">✅ Real-time business health score</div>
+                <div class="feature-item">✅ Works on mobile & desktop</div>
+                <div class="feature-item">🇳🇬 Made in Nigeria, for Nigeria</div>
+            </div>
+            <div class="login-watermark">By Akinyi Emmanuel</div>
+        </div>
+
+        <!-- Right Panel — Login Form -->
+        <div class="login-right">
+            <div class="login-card">
+                <h2>Ẹ káàbọ̀ 👋</h2>
+                <p class="login-sub">Welcome. Tell us about your business.</p>
+
+                <form action="/" method="POST" class="login-form">
+
+                    <div class="form-group">
+                        <label>Your Name / Owner Name</label>
+                        <input type="text" name="owner" placeholder="e.g. Akinyi Emmanuel" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Business Name</label>
+                        <input type="text" name="biz_name" placeholder="e.g. Eko Ventures" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Business Type</label>
+                        <div class="biz-type-grid">
+
+                            <label class="biz-type-card">
+                                <input type="radio" name="biz_type" value="sole" required>
+                                <div class="biz-type-content">
+                                    <span class="biz-icon">🧑‍💼</span>
+                                    <span class="biz-name">Sole Proprietorship</span>
+                                    <span class="biz-desc">One owner, full control</span>
+                                </div>
+                            </label>
+
+                            <label class="biz-type-card">
+                                <input type="radio" name="biz_type" value="partnership">
+                                <div class="biz-type-content">
+                                    <span class="biz-icon">🤝</span>
+                                    <span class="biz-name">Partnership</span>
+                                    <span class="biz-desc">Two or more co-owners</span>
+                                </div>
+                            </label>
+
+                            <label class="biz-type-card">
+                                <input type="radio" name="biz_type" value="ltd">
+                                <div class="biz-type-content">
+                                    <span class="biz-icon">🏢</span>
+                                    <span class="biz-name">Private Ltd (Ltd)</span>
+                                    <span class="biz-desc">2-50 shareholders</span>
+                                </div>
+                            </label>
+
+                            <label class="biz-type-card">
+                                <input type="radio" name="biz_type" value="plc">
+                                <div class="biz-type-content">
+                                    <span class="biz-icon">🏦</span>
+                                    <span class="biz-name">Public Corp (PLC)</span>
+                                    <span class="biz-desc">Publicly traded shares</span>
+                                </div>
+                            </label>
+
+                            <label class="biz-type-card">
+                                <input type="radio" name="biz_type" value="cooperative">
+                                <div class="biz-type-content">
+                                    <span class="biz-icon">🌾</span>
+                                    <span class="biz-name">Cooperative Society</span>
+                                    <span class="biz-desc">Member-owned, surplus shared</span>
+                                </div>
+                            </label>
+
+                            <label class="biz-type-card">
+                                <input type="radio" name="biz_type" value="ngo">
+                                <div class="biz-type-content">
+                                    <span class="biz-icon">❤️</span>
+                                    <span class="biz-name">NGO / Non-Profit</span>
+                                    <span class="biz-desc">Impact-driven, donor funded</span>
+                                </div>
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-enter">
+                        Enter BizPulse →
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='eko.js') }}"></script>
+</body>
+</html>

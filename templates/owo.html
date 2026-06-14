@@ -1,0 +1,107 @@
+{% extends "baba.html" %}
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>💰 Owo — Finance</h1>
+        <p>Track your {{ income_label|lower }} and expenses</p>
+    </div>
+</div>
+
+<!-- Summary -->
+<div class="cards-grid">
+    <div class="stat-card glass card-green">
+        <div class="stat-icon">🟢</div>
+        <div class="stat-info">
+            <div class="stat-label">Total {{ income_label }}</div>
+            <div class="stat-value">₦{{ "{:,}".format(total_income) }}</div>
+        </div>
+    </div>
+    <div class="stat-card glass card-red">
+        <div class="stat-icon">🔴</div>
+        <div class="stat-info">
+            <div class="stat-label">Total Expenses</div>
+            <div class="stat-value">₦{{ "{:,}".format(total_expense) }}</div>
+        </div>
+    </div>
+    <div class="stat-card glass {% if balance < 0 %}card-red{% else %}card-green{% endif %}">
+        <div class="stat-icon">💼</div>
+        <div class="stat-info">
+            <div class="stat-label">Net Balance</div>
+            <div class="stat-value">₦{{ "{:,}".format(balance) }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Transaction -->
+<div class="form-card glass">
+    <h2>➕ Add Transaction</h2>
+    <form action="/finance/add" method="POST">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Type</label>
+                <select name="type" required>
+                    <option value="">Select</option>
+                    <option value="income">🟢 {{ income_label }}</option>
+                    <option value="expense">🔴 Expense</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Amount (₦)</label>
+                <input type="number" name="amount" placeholder="e.g. 50000" required>
+            </div>
+            <div class="form-group">
+                <label>Note</label>
+                <input type="text" name="note" placeholder="e.g. Client payment" required>
+            </div>
+            <div class="form-group form-btn">
+                <button type="submit" class="btn-submit">Add →</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Transactions -->
+<div class="table-card glass">
+    <h2>📋 All Transactions</h2>
+    {% if transactions %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Note</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i, t in enumerate(transactions) %}
+                <tr class="{% if t.type == 'income' %}row-green{% else %}row-red{% endif %}">
+                    <td>{{ i + 1 }}</td>
+                    <td>
+                        {% if t.type == 'income' %}
+                            <span class="badge badge-green">🟢 {{ income_label }}</span>
+                        {% else %}
+                            <span class="badge badge-red">🔴 Expense</span>
+                        {% endif %}
+                    </td>
+                    <td><strong>₦{{ "{:,}".format(t.amount) }}</strong></td>
+                    <td>{{ t.note }}</td>
+                    <td>{{ t.date }}</td>
+                    <td><a href="/finance/delete/{{ i }}" class="btn-del">🗑️</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>📭 No transactions yet. Add your first one above!</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

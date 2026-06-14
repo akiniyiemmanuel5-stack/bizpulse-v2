@@ -1,0 +1,16 @@
+bizpulse-web-v2/
+│
+├── app.py                  ← Main server
+├── templates/
+│   ├── baba.html           ← Base layout
+│   ├── wole.html           ← Login/Business type selection
+│   ├── ile.html            ← Dashboard (adapts per business)
+│   ├── owo.html            ← Finance
+│   ├── kasuwa.html         ← Inventory
+│   ├── mutane.html         ← People
+│   └── aiki.html           ← Tasks
+├── static/
+│   ├── aso.css             ← Main styles
+│   └── eko.js              ← Interactivity (eko = Lagos energy 🔥)
+└── data/
+    └── [per business type]

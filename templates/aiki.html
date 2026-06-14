@@ -1,0 +1,131 @@
+{% extends "baba.html" %}
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>📋 Aiki — Tasks</h1>
+        <p>Manage your tasks and deadlines</p>
+    </div>
+</div>
+
+<div class="cards-grid">
+    <div class="stat-card glass card-blue">
+        <div class="stat-icon">📋</div>
+        <div class="stat-info">
+            <div class="stat-label">Total Tasks</div>
+            <div class="stat-value">{{ tasks|length }}</div>
+        </div>
+    </div>
+    <div class="stat-card glass card-green">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+            <div class="stat-label">Completed</div>
+            <div class="stat-value">{{ tasks|selectattr('status', 'equalto', 'done')|list|length }}</div>
+        </div>
+    </div>
+    <div class="stat-card glass {% if overdue_count > 0 %}card-red{% else %}card-green{% endif %}">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-info">
+            <div class="stat-label">Overdue</div>
+            <div class="stat-value">{{ overdue_count }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="form-card glass">
+    <h2>➕ Add Task</h2>
+    <form action="/tasks/add" method="POST">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Task Title</label>
+                <input type="text" name="title" placeholder="e.g. Submit tax returns" required>
+            </div>
+            <div class="form-group">
+                <label>Assigned To</label>
+                <input type="text" name="assigned_to" placeholder="e.g. Amaka" required>
+            </div>
+            <div class="form-group">
+                <label>Due Date</label>
+                <input type="date" name="due_date" required>
+            </div>
+            <div class="form-group">
+                <label>Priority</label>
+                <select name="priority" required>
+                    <option value="">Select</option>
+                    <option value="high">🔴 High</option>
+                    <option value="medium">🟡 Medium</option>
+                    <option value="low">🟢 Low</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <input type="text" name="description" placeholder="Optional details">
+            </div>
+            <div class="form-group form-btn">
+                <button type="submit" class="btn-submit">Add →</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="table-card glass">
+    <h2>📋 All Tasks</h2>
+    {% if tasks %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Assigned To</th>
+                    <th>Due Date</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i, t in enumerate(tasks) %}
+                <tr class="
+                    {% if t.status == 'done' %}row-done
+                    {% elif t.due_date < today and t.status == 'pending' %}row-red
+                    {% endif %}">
+                    <td>{{ i + 1 }}</td>
+                    <td><strong>{{ t.title }}</strong></td>
+                    <td>{{ t.assigned_to }}</td>
+                    <td>{{ t.due_date }}</td>
+                    <td>
+                        {% if t.priority == 'high' %}
+                            <span class="badge badge-red">🔴 High</span>
+                        {% elif t.priority == 'medium' %}
+                            <span class="badge badge-yellow">🟡 Medium</span>
+                        {% else %}
+                            <span class="badge badge-green">🟢 Low</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if t.status == 'done' %}
+                            <span class="badge badge-green">✅ Done</span>
+                        {% else %}
+                            <span class="badge badge-yellow">⏳ Pending</span>
+                        {% endif %}
+                    </td>
+                    <td class="action-col">
+                        {% if t.status == 'pending' %}
+                            <a href="/tasks/done/{{ i }}" class="btn-done">✅</a>
+                        {% endif %}
+                        <a href="/tasks/delete/{{ i }}" class="btn-del">🗑️</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>📭 No tasks added yet!</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

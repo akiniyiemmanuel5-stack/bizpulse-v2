@@ -1,0 +1,129 @@
+{% extends "baba.html" %}
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>🏠 Ile — Dashboard</h1>
+        <p>Welcome back, <strong>{{ session.get('owner') }}</strong> · {{ session.get('biz_name') }} · <span class="biz-tag">{{ session.get('biz_label') }}</span></p>
+    </div>
+    <div class="header-date">{{ now if now else '' }}</div>
+</div>
+
+<!-- Health Score -->
+<div class="health-card glass">
+    <div class="health-left">
+        <h2>🏥 Business Health</h2>
+        <div class="health-bar-wrap">
+            <div class="health-bar-track">
+                <div class="health-bar-fill" style="width: {{ health }}%"></div>
+            </div>
+            <span class="health-pct">{{ health }}%</span>
+        </div>
+        {% if health == 100 %}
+            <div class="health-grade excellent">🟢 EXCELLENT</div>
+        {% elif health >= 75 %}
+            <div class="health-grade good">🟡 GOOD</div>
+        {% elif health >= 50 %}
+            <div class="health-grade fair">🟠 FAIR</div>
+        {% else %}
+            <div class="health-grade poor">🔴 NEEDS ATTENTION</div>
+        {% endif %}
+    </div>
+    <div class="health-right">
+        <div class="health-tip">
+            {% if health < 100 %}
+                💡 <strong>Tip:</strong>
+                {% if balance < 0 %}Your expenses exceed income. Review your spending.{% endif %}
+                {% if low_stock_count > 0 %}{{ low_stock_count }} product(s) are running low on stock.{% endif %}
+                {% if overdue_tasks > 0 %}{{ overdue_tasks }} task(s) are overdue. Get them done!{% endif %}
+                {% if total_people == 0 %}Add your team members to get full health score.{% endif %}
+            {% else %}
+                🎉 Your business is in perfect health! Keep it up.
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="cards-grid">
+    <div class="stat-card glass {% if balance < 0 %}card-red{% else %}card-green{% endif %}">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info">
+            <div class="stat-label">{{ profit_label }}</div>
+            <div class="stat-value">₦{{ "{:,}".format(balance) }}</div>
+            <div class="stat-sub">{{ income_label }}: ₦{{ "{:,}".format(total_income) }}</div>
+        </div>
+    </div>
+
+    <div class="stat-card glass {% if low_stock_count > 0 %}card-yellow{% else %}card-green{% endif %}">
+        <div class="stat-icon">📦</div>
+        <div class="stat-info">
+            <div class="stat-label">Inventory</div>
+            <div class="stat-value">{{ total_items }}</div>
+            <div class="stat-sub">{{ low_stock_count }} low stock alerts</div>
+        </div>
+    </div>
+
+    <div class="stat-card glass card-blue">
+        <div class="stat-icon">👥</div>
+        <div class="stat-info">
+            <div class="stat-label">{{ people_label }}</div>
+            <div class="stat-value">{{ total_people }}</div>
+            <div class="stat-sub">Active {{ people_label|lower }}</div>
+        </div>
+    </div>
+
+    <div class="stat-card glass {% if overdue_tasks > 0 %}card-red{% else %}card-green{% endif %}">
+        <div class="stat-icon">📋</div>
+        <div class="stat-info">
+            <div class="stat-label">Tasks</div>
+            <div class="stat-value">{{ pending_tasks }}</div>
+            <div class="stat-sub">{{ overdue_tasks }} overdue</div>
+        </div>
+    </div>
+</div>
+
+<!-- Business Type Tips -->
+<div class="biz-tips glass">
+    <h3>📌 {{ session.get('biz_label') }} — Key Reminders</h3>
+    <div class="tips-grid">
+        {% if biz_type == "sole" %}
+            <div class="tip">⚠️ You have unlimited personal liability — keep business & personal finances separate</div>
+            <div class="tip">📋 Register your business name with CAC if different from your own</div>
+            <div class="tip">💰 Your business income is taxed as personal income</div>
+        {% elif biz_type == "partnership" %}
+            <div class="tip">🤝 Ensure your partnership agreement clearly defines profit sharing ratios</div>
+            <div class="tip">⚠️ All partners share unlimited liability unless it is an LLP</div>
+            <div class="tip">📋 File partnership returns with FIRS annually</div>
+        {% elif biz_type == "ltd" %}
+            <div class="tip">🏢 Maximum of 50 shareholders allowed under CAMA 2020</div>
+            <div class="tip">📋 File annual returns with CAC every year</div>
+            <div class="tip">💰 Pay Companies Income Tax (CIT) on profits</div>
+        {% elif biz_type == "plc" %}
+            <div class="tip">🏦 Minimum share capital of ₦2,000,000 required</div>
+            <div class="tip">📋 Must hold AGM and file annual reports publicly</div>
+            <div class="tip">📊 Shares must be offered to the public via the stock exchange</div>
+        {% elif biz_type == "cooperative" %}
+            <div class="tip">🌾 Remember — cooperatives earn SURPLUS, not profit</div>
+            <div class="tip">👥 No individual member can hold more than 20% of shares</div>
+            <div class="tip">🗳️ All members have equal voting rights — one member, one vote</div>
+        {% elif biz_type == "ngo" %}
+            <div class="tip">❤️ Income cannot be distributed to members — must be used for the mission</div>
+            <div class="tip">📋 Register with CAC as a Company Limited by Guarantee</div>
+            <div class="tip">📊 Maintain transparent donor and grant records at all times</div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="quick-actions glass">
+    <h3>⚡ Quick Actions</h3>
+    <div class="action-buttons">
+        <a href="/finance" class="action-btn btn-green">💰 Finance</a>
+        <a href="/inventory" class="action-btn btn-blue">📦 Inventory</a>
+        <a href="/people" class="action-btn btn-purple">👥 {{ people_label }}</a>
+        <a href="/tasks" class="action-btn btn-orange">📋 Tasks</a>
+    </div>
+</div>
+
+{% endblock %}

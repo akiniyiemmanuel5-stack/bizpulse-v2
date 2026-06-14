@@ -1,0 +1,108 @@
+{% extends "baba.html" %}
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>👥 Mutane — {{ people_label }}</h1>
+        <p>Manage your {{ people_label|lower }}</p>
+    </div>
+</div>
+
+<div class="cards-grid">
+    <div class="stat-card glass card-blue">
+        <div class="stat-icon">👥</div>
+        <div class="stat-info">
+            <div class="stat-label">Total {{ people_label }}</div>
+            <div class="stat-value">{{ people|length }}</div>
+        </div>
+    </div>
+    <div class="stat-card glass card-green">
+        <div class="stat-icon">🟢</div>
+        <div class="stat-info">
+            <div class="stat-label">Active</div>
+            <div class="stat-value">{{ people|selectattr('status', 'equalto', 'active')|list|length }}</div>
+        </div>
+    </div>
+    <div class="stat-card glass card-purple">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info">
+            <div class="stat-label">Monthly {{ salary_label }} Total</div>
+            <div class="stat-value">₦{{ "{:,}".format(total_payroll) }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="form-card glass">
+    <h2>➕ Add {{ people_label[:-1] if people_label.endswith('s') else people_label }}</h2>
+    <form action="/people/add" method="POST">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="e.g. Amaka Obi" required>
+            </div>
+            <div class="form-group">
+                <label>Role</label>
+                <input type="text" name="role" placeholder="e.g. Manager" required>
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text" name="phone" placeholder="e.g. 08012345678" required>
+            </div>
+            <div class="form-group">
+                <label>{{ salary_label }} (₦)</label>
+                <input type="number" name="salary" placeholder="e.g. 150000">
+            </div>
+            <div class="form-group form-btn">
+                <button type="submit" class="btn-submit">Add →</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="table-card glass">
+    <h2>📋 All {{ people_label }}</h2>
+    {% if people %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Phone</th>
+                    <th>{{ salary_label }}</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i, p in enumerate(people) %}
+                <tr>
+                    <td>{{ i + 1 }}</td>
+                    <td><strong>{{ p.name }}</strong></td>
+                    <td>{{ p.role }}</td>
+                    <td>{{ p.phone }}</td>
+                    <td>₦{{ "{:,}".format(p.salary) }}</td>
+                    <td>
+                        {% if p.status == 'active' %}
+                            <span class="badge badge-green">🟢 Active</span>
+                        {% else %}
+                            <span class="badge badge-red">🔴 Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ p.date_joined }}</td>
+                    <td><a href="/people/delete/{{ i }}" class="btn-del">🗑️</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>📭 No {{ people_label|lower }} added yet!</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
